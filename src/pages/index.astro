@@ -15,12 +15,12 @@ import { componentIsHTMLElement } from "astro/runtime/server/render/dom.js";
 <!-- Hero section -->
 <section class="hero">
     <div class="hero-content">
-        <div class="hero-text" aria-label="Hi, I'm Corey Prescott 👋">
-            <h1>Hi, I'm Corey<span class="bye"> Prescott</span> 👋</h1>
-            <p><strong>I'm a Product Designer</strong> with over 14 years designing and building for the web, the last 4 focused specifically on product and UX. I care about designing experiences people can trust, where the information they need is upfront, not buried.</p>
+        <div class="hero-text" aria-label="Hi, I'm Corey Prescott">
+            <h1>Hi, I'm Corey<span class="bye"> Prescott</span></h1>
+            <p><strong>I'm a Product Designer</strong> with over 14 years designing and building for the web, the last several focused specifically on product and UX. I care about designing experiences people can trust, where the information they need is upfront, not buried.</p>
 
-            <p>I've spent most of my career working closely with development. I don't see constraints as something to fight, but an opportunity to find a creative solution and push a little where it gets us something better.</p>
-            <CTAButton text="View my work" href="#case-studies" size="md" variant="outline" />
+            <p>I've spent most of my career working in close partnership with engineering, bringing our strengths together to create the best experience for our users.</p>
+            <CTAButton text="View my work" href="/work" size="md" variant="outline" />
         </div>
     </div>
 </section>
@@ -28,12 +28,12 @@ import { componentIsHTMLElement } from "astro/runtime/server/render/dom.js";
 <!-- Case studies section -->
 <section class="case-studies-preview">
     <div class="case-studies-content">
-        <h2 class="section-header" id="case-studies">Case studies</h2>
+        <h2 class="section-header" id="case-studies">Featured case studies</h2>
         <div class="card-grid">
         <!-- Card 1 -->
         <Card
             title="Flight search results"
-            description="Optimizing flight search results for a modern shopping experience"
+            description="Optimizing flight search results for a modern shopping experience."
             imageSrc={flightSearchImage}
             imageAlt="Flight search mockup"
             linkHref="/work/flight-search-results"
@@ -42,7 +42,7 @@ import { componentIsHTMLElement } from "astro/runtime/server/render/dom.js";
         <!-- Card 2 -->
         <Card
             title="Hotel booking flow"
-            description="No surprises: Designing a transparent hotel booking flow"
+            description="No surprises: Designing a transparent hotel booking flow."
             imageSrc={hotelBookingImage}
             imageAlt="Hotel booking mockup"
             linkHref="/work/hotel-booking-flow"
