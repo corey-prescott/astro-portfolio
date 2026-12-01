@@ -250,7 +250,7 @@ ul, ol {
     border-left: 4px solid var(--color-secondary);
 }
 
-.section-body-text h3 {
+.section-body-text > h3 {
     margin-top: 2rem;
 }
 

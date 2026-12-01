@@ -94,7 +94,6 @@
     gap: var(--spacing-md) var(--spacing-lg);
 }
 
-
 .feature-item p:last-of-type {
     margin-bottom: 0;
 }
