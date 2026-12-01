@@ -79,7 +79,7 @@
 }
 
 .callout-category li {
-    margin-bottom: var(--spacing-2xs);
+    margin-bottom: var(--spacing-xs);
 }
 
 .section-body {
