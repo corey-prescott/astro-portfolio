@@ -1,15 +1,18 @@
 ---
 // src/components/Alert.astro
 type Spacing = 'sm' | 'md' | 'lg' | 'none';
+type Theme = 'default' | 'success' | 'warning' | 'error' | 'info';
 
 interface Props {
   message?: string;
+  theme?: Theme;
   marginTop?: Spacing;
   marginBottom?: Spacing;
 }
 
 const {
   message = "This case study is currently in progress. More content will be added soon.",
+  theme = 'default',
   marginTop = 'none',
   marginBottom = 'md',
 } = Astro.props;
@@ -20,11 +23,13 @@ const spacingMap: Record<Spacing, string> = {
   md: 'var(--spacing-md)',
   lg: 'var(--spacing-lg)',
 };
+
+const role = theme === 'error' || theme === 'warning' ? 'alert' : 'status';
 ---
 
 <div
-  class="alert"
-  role="status"
+  class:list={['alert', `alert--${theme}`]}
+  role={role}
   style={`margin-top: ${spacingMap[marginTop]}; margin-bottom: ${spacingMap[marginBottom]};`}
 >
   <p>{message}</p>
@@ -32,10 +37,9 @@ const spacingMap: Record<Spacing, string> = {
 
 <style>
   .alert {
-    background: var(--color-secondary-light);
-    border: 1px solid var(--color-secondary-dark);
     border-radius: var(--radius-md);
     padding: var(--spacing-sm) var(--spacing-md);
+    border: 1px solid transparent;
   }
 
   .alert p {
@@ -44,5 +48,30 @@ const spacingMap: Record<Spacing, string> = {
     font-weight: 400;
     margin: 0;
     line-height: 1.5;
+  }
+
+  .alert--default {
+    background: var(--color-default-bg);
+    border-color: var(--color-default-border);
+  }
+
+  .alert--success {
+    background: var(--color-success-bg);
+    border-color: var(--color-success-border);
+  }
+
+  .alert--warning {
+    background: var(--color-warning-bg);
+    border-color: var(--color-warning-border);
+  }
+
+  .alert--error {
+    background: var(--color-error-bg);
+    border-color: var(--color-error-border);
+  }
+
+  .alert--info {
+    background: var(--color-info-bg);
+    border-color: var(--color-info-border);
   }
 </style>
