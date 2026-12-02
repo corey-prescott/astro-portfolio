@@ -7,12 +7,17 @@ import CaseStudyFooter from "../../components/CaseStudyFooter.astro";
 import Alert from '../../components/Alert.astro';
 
 // images
+import studentVerificationHero from "../../assets/case-studies/student-verification-flow/verification-flow-hero.png";
+import verificationFlow1 from "../../assets/case-studies/student-verification-flow/verification-flow-1-mobile.png";
+import verificationFlow2 from "../../assets/case-studies/student-verification-flow/verification-flow-2-mobile.png";
+import verificationFlow3 from "../../assets/case-studies/student-verification-flow/verification-flow-3-mobile.png";
+import verificationFlow4 from "../../assets/case-studies/student-verification-flow/verification-flow-4-mobile.png";
 import flightSearchHero from "../../assets/case-studies/flight-search-results/flight-search-hero.png";
-import hotelBookingHero from "../../assets/case-studies/hotel-booking-flow/hotel-booking-hero.png";
 
 const tocHeadings = [
     { slug: "work", text: "← Back to work", depth: 2, url: "/work"},
     { slug: "project-overview", text: "Project overview", depth: 2 },
+    { slug: "solution", text: "Solution", depth: 2 },
 ];
 ---
 
@@ -22,12 +27,12 @@ const tocHeadings = [
     <section class="hero">
         <div class="hero-content">
             <div class="hero-text">
-                <h1>Designing a student and age verification experience for a new flight booking platform.</h1>
+                <h1>Designing a student and age verification for a new flight booking platform</h1>
                 <p class="company-name">StudentUniverse</p>
             </div>
 
             <div class="hero-image">
-                <Image src={flightSearchHero} alt="Hero" />
+                <Image src={studentVerificationHero} alt="Hero" />
             </div>
         </div>
     </section>
@@ -53,8 +58,6 @@ const tocHeadings = [
 
                             <h3>The solution</h3>
                             <p>Replace the existing search wait page with a skippable, multi-step verification experience. Give users a clear explanation of why their information was needed, collect passenger ages, and provide a path to third-party student verification without making the process feel like an obstacle to booking.</p>
-
-                            <Alert marginTop="lg" message="This case study is a work in progress. More to come." />
                         </div>
 
                         <div class="callout">
@@ -79,13 +82,59 @@ const tocHeadings = [
                         </div>
                     </div>
                 </section>
+
+                <!-- Solution -->
+                <section class="solution" id="solution" aria-labelledby="solution-heading">
+                    <h2 class="section-header" id="solution-heading">Solution</h2>
+
+                    <div class="section-body">
+                        <div class="section-body-image">
+                            <figure class="image-figure">
+                                <div class="image-wrapper mobile-screen">
+                                    <Image src={verificationFlow1} alt="Search kicked off" />
+                                </div>
+                                <figcaption>Search kicked off</figcaption>
+                            </figure>
+
+                            <figure class="image-figure">
+                                <div class="image-wrapper mobile-screen">
+                                    <Image src={verificationFlow2} alt="Step 1: Age verification" />
+                                </div>
+                                <figcaption>Step 1: Age verification</figcaption>
+                            </figure>
+
+                            <figure class="image-figure">
+                                <div class="image-wrapper mobile-screen">
+                                    <Image src={verificationFlow3} alt="Step 2: Student verification" />
+                                </div>
+                                <figcaption>Step 2: Student verification</figcaption>
+                            </figure>
+
+                            <figure class="image-figure">
+                                <div class="image-wrapper mobile-screen">
+                                    <Image src={verificationFlow4} alt="Step 3: Redirect to results" />
+                                </div>
+                                <figcaption>Step 3: Redirect to results</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Project overview -->
+                <section>
+                    <div class="section-body">
+                        <div class="section-body-text">
+                            <Alert message="This case study is a work in progress. More to come." />
+                        </div>
+                    </div>
+                </section>
                 
                 <CaseStudyFooter 
                     nextCaseStudy={{
-                    title: "Hotel booking flow",
-                    slug: "hotel-booking-flow",
-                    imageSrc: hotelBookingHero.src,
-                    imageAlt: "Hotel booking flow hero image"
+                    title: "Flight search results",
+                    slug: "flight-search-results",
+                    imageSrc: flightSearchHero.src,
+                    imageAlt: "Flight search results hero image"
                     }}
                 />
             </div>
@@ -110,8 +159,10 @@ const tocHeadings = [
         font-weight: 600;
     }
 
-    .solution .section-body-image {
-        grid-template-columns: 1fr;
+    @media (max-width: 767px) {
+        .solution .section-body-image {
+            grid-template-columns: 1fr 1fr;
+        }
     }
 
     @media (min-width: 768px) {
