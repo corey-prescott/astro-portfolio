@@ -7,6 +7,7 @@ import Card from "../components/Card.astro";
 // images
 import flightSearchImage from "../assets/case-studies/flight-search-results/flight-search-results-card.png";
 import hotelBookingImage from "../assets/case-studies/hotel-booking-flow/hotel-booking-flow-card.png";
+import studentVerificationImage from "../assets/case-studies/student-verification-flow/verification-card.png";
 ---
 
 <Layout title="Work: Selected projects" description="Corey Prescott's selected projects. I design with transparency and a focus on user trust, turning complex problems into clear, human-centered solutions. Explore my work." activePage="work">
@@ -29,7 +30,7 @@ import hotelBookingImage from "../assets/case-studies/hotel-booking-flow/hotel-b
         <!-- Card 1 -->
         <Card
             title="Flight search results"
-            description="Optimizing flight search results for a modern shopping experience"
+            description="Optimizing flight search results for a modern shopping experience."
             imageSrc={flightSearchImage}
             imageAlt="Flight search mockup"
             linkHref="/work/flight-search-results"
@@ -38,10 +39,19 @@ import hotelBookingImage from "../assets/case-studies/hotel-booking-flow/hotel-b
         <!-- Card 2 -->
         <Card
             title="Hotel booking flow"
-            description="No surprises: Designing a transparent hotel booking flow"
+            description="No surprises: Designing a transparent hotel booking flow."
             imageSrc={hotelBookingImage}
             imageAlt="Hotel booking mockup"
             linkHref="/work/hotel-booking-flow"
+        />
+
+        <!-- Card 3 -->
+        <Card
+            title="Student verification flow"
+            description="Designing a student and age verification for a new flight booking platform flow."
+            imageSrc={studentVerificationImage}
+            imageAlt="Student verification flow mockup"
+            linkHref="/work/student-verification-flow"
         />
         </div>
     </div>

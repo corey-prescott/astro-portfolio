@@ -1,0 +1,234 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import "../../styles/case-study.css";
+import TableOfContents from "../../components/TableOfContents.astro";
+import { Image } from "astro:assets";
+import CaseStudyFooter from "../../components/CaseStudyFooter.astro";
+import Alert from '../../components/Alert.astro';
+
+// images
+import studentVerificationHero from "../../assets/case-studies/student-verification-flow/verification-flow-hero.png";
+import verificationFlow1 from "../../assets/case-studies/student-verification-flow/verification-flow-1-mobile.png";
+import verificationFlow2 from "../../assets/case-studies/student-verification-flow/verification-flow-2-mobile.png";
+import verificationFlow3 from "../../assets/case-studies/student-verification-flow/verification-flow-3-mobile.png";
+import verificationFlow4 from "../../assets/case-studies/student-verification-flow/verification-flow-4-mobile.png";
+import flightSearchHero from "../../assets/case-studies/flight-search-results/flight-search-hero.png";
+
+const tocHeadings = [
+    { slug: "work", text: "← Back to work", depth: 2, url: "/work"},
+    { slug: "project-overview", text: "Project overview", depth: 2 },
+    { slug: "solution", text: "Solution", depth: 2 },
+];
+---
+
+<Layout title="Student and age verification flow: Case study" description="XXX View case study." activePage="work">
+<article>
+    <!-- Header -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Designing a student and age verification for a new flight booking platform</h1>
+                <p class="company-name">StudentUniverse</p>
+            </div>
+
+            <div class="hero-image">
+                <Image src={studentVerificationHero} alt="Hero" />
+            </div>
+        </div>
+    </section>
+
+    <section class="main-content">
+        <div class="case-study-layout">
+            <aside class="case-study-sidebar">
+                <TableOfContents headings={tocHeadings} />
+            </aside>
+
+            <div class="case-study-content">
+                <!-- Project overview -->
+                <section class="project-overview" id="project-overview" aria-labelledby="project-overview-heading">
+                    <div class="section-body">
+                        <div class="section-body-text">
+                            <h2 class="section-header" id="project-overview-heading">Project overview</h2>
+
+                            <h3>My role</h3>
+                            <p>As the Product Designer, I was responsible for designing the verification flow within the flight search experience. I worked directly with the Head of Technology and Executive VP to explore different approaches, establish requirements, and develop the user flow and interface.</p>
+
+                            <h3>The problem</h3>
+                            <p>Following StudentUniverse's transition to a new booking platform, we lost the account system that previously handled student and age verification. Users now needed to provide this information during flight search to access eligible fares, requiring a new verification experience that worked within the limitations of the new platform.</p>
+
+                            <h3>The solution</h3>
+                            <p>Replace the existing search wait page with a skippable, multi-step verification experience. Give users a clear explanation of why their information was needed, collect passenger ages, and provide a path to third-party student verification without making the process feel like an obstacle to booking.</p>
+                        </div>
+
+                        <div class="callout">
+                            <div class="callout-grid">
+                                <div class="callout-category">
+                                    <h3>Team</h3>
+                                    <ul>
+                                        <li>Product Designer (me)</li>
+                                        <li>Head of Technology</li>
+                                        <li>Executive VP</li>
+                                    </ul>
+                                </div>
+
+                                <div class="callout-category">
+                                    <h3>Tools</h3>
+                                    <ul>
+                                        <li>Figma</li>
+                                        <li>Jira</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Solution -->
+                <section class="solution" id="solution" aria-labelledby="solution-heading">
+                    <h2 class="section-header" id="solution-heading">Solution</h2>
+
+                    <div class="section-body">
+                        <div class="section-body-image">
+                            <figure class="image-figure">
+                                <div class="image-wrapper mobile-screen">
+                                    <Image src={verificationFlow1} alt="Search kicked off" />
+                                </div>
+                                <figcaption>Search kicked off</figcaption>
+                            </figure>
+
+                            <figure class="image-figure">
+                                <div class="image-wrapper mobile-screen">
+                                    <Image src={verificationFlow2} alt="Step 1: Age verification" />
+                                </div>
+                                <figcaption>Step 1: Age verification</figcaption>
+                            </figure>
+
+                            <figure class="image-figure">
+                                <div class="image-wrapper mobile-screen">
+                                    <Image src={verificationFlow3} alt="Step 2: Student verification" />
+                                </div>
+                                <figcaption>Step 2: Student verification</figcaption>
+                            </figure>
+
+                            <figure class="image-figure">
+                                <div class="image-wrapper mobile-screen">
+                                    <Image src={verificationFlow4} alt="Step 3: Redirect to results" />
+                                </div>
+                                <figcaption>Step 3: Redirect to results</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Project overview -->
+                <section>
+                    <div class="section-body">
+                        <div class="section-body-text">
+                            <Alert message="This case study is a work in progress. More to come." />
+                        </div>
+                    </div>
+                </section>
+                
+                <CaseStudyFooter 
+                    nextCaseStudy={{
+                    title: "Flight search results",
+                    slug: "flight-search-results",
+                    imageSrc: flightSearchHero.src,
+                    imageAlt: "Flight search results hero image"
+                    }}
+                />
+            </div>
+        </div>
+    </section>
+</article>
+</Layout>
+
+<style>
+    /* Section specific styles */
+    .the-need-for-a-redesign .feature-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-sm) var(--spacing-lg);
+    }
+
+    .the-need-for-a-redesign .feature-grid h3 {
+        font-size: var(--font-size-lg);
+        font-weight: 300;
+    }
+
+    .the-need-for-a-redesign .feature-grid h3 strong {
+        font-weight: 600;
+    }
+
+    @media (max-width: 767px) {
+        .solution .section-body-image {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+    @media (min-width: 768px) {
+        /* Section specific styles */
+        .project-overview .section-body {
+            grid-template-columns: 3fr 1fr;
+        }
+
+            /* Slightly smaller spacing to balance with callout */
+        .project-overview .section-body-text {
+            margin-bottom: var(--spacing-md);
+        }
+
+        .the-need-for-a-redesign .section-body {
+            grid-template-columns: 1fr;
+        }
+        
+        .the-need-for-a-redesign .section-body-text {
+            margin-bottom: 0;
+        }
+
+        .the-need-for-a-redesign .feature-grid {
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: var(--spacing-sm) var(--spacing-lg);
+        }
+
+        .solution {
+            padding-bottom: var(--spacing-2xl);
+        }
+
+        .solution .section-body {
+            grid-template-columns: auto;
+        }
+
+        .solution .section-header {
+            margin-bottom: var(--spacing-lg);
+        }
+
+        .comparing-results .section-body {
+            grid-template-columns: 2fr 1fr;
+        }
+
+        .comparing-results .feature-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .exclusive-pricing .section-body {
+            grid-template-columns: 1fr 2fr;
+        }
+
+        .flight-details .section-body {
+            grid-template-columns: 1fr 2fr;
+        }
+
+        .fare-select .section-body {
+            grid-template-columns: 1fr 2fr;
+        }
+
+        .results .feature-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+    }
+
+@media (min-width: 1024px) {
+    .the-need-for-a-redesign .feature-grid {
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+}
+</style>
